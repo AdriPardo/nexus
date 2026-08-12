@@ -1,0 +1,33 @@
+package com.nexus.shared.api;
+
+import com.nexus.support.PostgresIntegrationTest;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.condition.EnabledIf;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
+import org.springframework.test.web.servlet.MockMvc;
+
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.header;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+
+@AutoConfigureMockMvc
+@EnabledIf("com.nexus.support.TestEnvironment#postgresAvailable")
+class FoundationControllerTest extends PostgresIntegrationTest {
+
+    @Autowired
+    private MockMvc mockMvc;
+
+    @Test
+    void healthEndpointIsPublic() throws Exception {
+        mockMvc.perform(get("/actuator/health"))
+            .andExpect(status().isOk())
+            .andExpect(header().exists("X-Trace-Id"));
+    }
+
+    @Test
+    void apiEndpointsAreProtectedByDefault() throws Exception {
+        mockMvc.perform(get("/api/v1/foundation"))
+            .andExpect(status().isUnauthorized());
+    }
+}

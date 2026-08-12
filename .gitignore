@@ -1,0 +1,32 @@
+.DS_Store
+.idea/
+.vscode/
+*.iml
+
+# Gradle
+.gradle/
+build/
+
+# Java
+*.log
+hs_err_pid*
+
+# Environment
+.env
+
+# Archives
+nexus-mac.zip
+*.zip
+
+# Docker
+postgres-data/
+
+# iOS
+DerivedData/
+*.xcuserstate
+*.xcworkspace/xcuserdata/
+*.xcodeproj/xcuserdata/
+
+# SwiftPM
+.build/
+Package.resolved
